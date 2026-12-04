@@ -1,0 +1,14 @@
+<section class="page-intro compact-intro">
+  <span class="eyebrow"><%= theme.texts.tags_eyebrow %></span>
+  <h1><%= page.title || theme.texts.tag_heading %></h1>
+  <p><%= theme.texts.tags_count.replace('{count}', String(site.tags.length)) %></p>
+</section>
+<% if (site.tags && site.tags.length) { %>
+  <div class="taxonomy-tag-cloud">
+    <% site.tags.sort('name').each(function(tag) { %>
+      <a href="<%- url_for(tag.path) %>"><span><%= tag.name %></span><span class="taxonomy-count"><%= tag.posts.length %></span></a>
+    <% }); %>
+  </div>
+<% } else { %>
+  <p class="empty-state"><%= theme.texts.tags_empty %></p>
+<% } %>

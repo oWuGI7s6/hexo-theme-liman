@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="<%= page.lang || config.language || 'zh-CN' %>" data-copy-label="<%= theme.texts.copy %>" data-copied-label="<%= theme.texts.copied %>" data-copy-failed="<%= theme.texts.copy_failed %>" data-copy-unavailable="<%= theme.texts.copy_unavailable %>" data-comments-missing="<%= theme.texts.comments_missing %>" data-comments-failed="<%= theme.texts.comments_failed %>" data-comments-unavailable="<%= theme.texts.comments_unavailable %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <% const description = page.description || (page.excerpt ? strip_html(page.excerpt) : '') || theme.description || config.description || ''; %>
+  <% if (description) { %><meta name="description" content="<%= description %>"><% } %>
+  <% if (config.meta_generator) { %><meta name="generator" content="Hexo"><% } %>
+  <title><%= page.title ? page.title + ' · ' + config.title : config.title %></title>
+  <link rel="stylesheet" href="<%- url_for('/css/paper.css') %>">
+  <%- open_graph({ title: page.title || config.title, description: description, type: is_post() ? 'article' : 'website' }) %>
+  <% if (theme.mathjax && theme.mathjax.enable) { %>
+  <script defer src="<%= theme.mathjax.cdn %>"></script>
+  <% } %>
+</head>
+<body style="--ink:<%= theme.colors.ink %>;--muted:<%= theme.colors.muted %>;--line:<%= theme.colors.line %>;--paper:<%= theme.colors.paper %>;--canvas:<%= theme.colors.canvas %>;--green:<%= theme.colors.accent %>;--green-dark:<%= theme.colors.accent_dark %>;--selection:<%= theme.colors.selection %>;--shadow:<%= theme.colors.shadow %>;--body-font:<%= theme.typography.body_font %>;--interface-font:<%= theme.typography.interface_font %>;--code-font:<%= theme.typography.code_font %>;--base-size:<%= theme.typography.base_size %>;--site-width:<%= theme.layout.max_width %>;--sidebar-width:<%= theme.layout.sidebar_width %>;--content-gap:<%= theme.layout.content_gap %>;--card-radius:<%= theme.layout.card_radius %>;--section-spacing:<%= theme.layout.section_spacing %>;--background-image:url('<%= url_for(theme.background.image) %>');--background-overlay-color:<%= theme.background.overlay_color %>;--background-overlay-opacity:<%= theme.background.overlay_opacity %>">
+  <% if (theme.background.enable) { %>
+  <div class="site-backdrop" aria-hidden="true"><span class="site-backdrop-image"></span><span class="site-backdrop-overlay"></span></div>
+  <% } %>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="<%- url_for('/') %>">
+        <span class="brand-mark"><%= theme.brand || config.title %></span>
+        <span class="brand-copy">
+          <% if (theme.description || config.subtitle) { %><small><%= theme.description || config.subtitle %></small><% } %>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="<%= theme.texts.menu_toggle %>" aria-expanded="false" aria-controls="primary-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 6h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 18h16"></path>
+        </svg>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="<%= theme.texts.nav_label %>">
+        <% Object.keys(theme.menu || {}).forEach(function(label) { %>
+          <a href="<%- url_for(theme.menu[label]) %>"<%= (is_home() && theme.menu[label] === '/') ? ' aria-current="page"' : '' %>><%= label %></a>
+        <% }); %>
+      </nav>
+    </header>
+
+    <div class="page-grid">
+      <main class="main-column" id="main-content">
+        <%- body %>
+      </main>
+      <%
+        const postCount = site.posts.length;
+        let totalWordCount = 0;
+        site.posts.each(function(post) {
+          const text = strip_html(post.content || '').replace(/&(?:#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, ' ');
+          const cjkCharacters = text.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || [];
+          const otherWords = text.replace(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, ' ')
+            .match(/[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*/g) || [];
+          totalWordCount += cjkCharacters.length + otherWords.length;
+        });
+      %>
+      <aside class="sidebar">
+        <section class="sidebar-card about-card">
+          <span class="eyebrow"><%= theme.texts.tagline %></span>
+          <h2><%= config.author || config.title %></h2>
+          <p><%= theme.description || config.description || theme.texts.fallback_description %></p>
+          <div class="author-stats">
+            <div class="author-stat">
+              <span class="author-stat-number"><%= postCount.toLocaleString() %></span>
+              <span class="author-stat-label"><%= theme.texts.posts_label %></span>
+            </div>
+            <div class="author-stat">
+              <span class="author-stat-number"><%= totalWordCount.toLocaleString() %></span>
+              <span class="author-stat-label"><%= theme.texts.word_count_label %></span>
+            </div>
+          </div>
+        </section>
+        <% if (theme.search) { %>
+        <section class="sidebar-card search-card">
+          <label for="post-search"><%= theme.texts.search_label %></label>
+          <input id="post-search" type="search" placeholder="<%= theme.texts.search_placeholder %>" autocomplete="off"
+            data-index-url="<%- url_for('/search.json') %>" data-results-limit="<%= theme.search_results_limit %>"
+            data-loading-text="<%= theme.texts.search_loading %>" data-found-text="<%= theme.texts.search_found %>"
+            data-empty-text="<%= theme.texts.search_empty %>" data-error-text="<%= theme.texts.search_error %>">
+          <p class="search-status" aria-live="polite"></p>
+          <div class="search-results" id="search-results" hidden></div>
+        </section>
+        <% } %>
+        <% if (site.categories && site.categories.length) { %>
+        <section class="sidebar-card">
+          <h2><%= theme.texts.category_heading %></h2>
+          <ul class="taxonomy-list">
+            <% site.categories.sort('name').each(function(category) { %>
+              <li><a href="<%- url_for(category.path) %>"><%= category.name %></a><span><%= category.posts.length %></span></li>
+            <% }); %>
+          </ul>
+        </section>
+        <% } %>
+        <% if (site.tags && site.tags.length) { %>
+        <section class="sidebar-card">
+          <h2><%= theme.texts.tag_heading %></h2>
+          <div class="tag-cloud">
+            <% site.tags.sort('name').each(function(tag) { %>
+              <a href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+            <% }); %>
+          </div>
+        </section>
+        <% } %>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>© <%= date(Date.now(), 'YYYY') %> <%= config.author || config.title %></span>
+      <span><%= theme.footer || theme.texts.footer_note %></span>
+      <div class="site-footer-meta">
+        <% if (theme.footer_runtime && theme.footer_runtime.enable) { %>
+        <time class="site-runtime"
+          data-start="<%= theme.footer_runtime.start %>"
+          data-label="<%= theme.texts.runtime_label %>"
+          data-day-label="<%= theme.texts.runtime_day %>"
+          data-hour-label="<%= theme.texts.runtime_hour %>"
+          data-minute-label="<%= theme.texts.runtime_minute %>"
+          data-second-label="<%= theme.texts.runtime_second %>"
+          data-invalid-label="<%= theme.texts.runtime_invalid %>"
+          data-future-label="<%= theme.texts.runtime_future %>"><%= theme.texts.runtime_label %></time>
+        <% } %>
+        <% if (theme.icp && theme.icp.enable && theme.icp.number) { %>
+          <% if (theme.icp.url) { %><a class="icp-record" href="<%= theme.icp.url %>" target="_blank" rel="noopener noreferrer"><%= theme.icp.number %></a><% } else { %><span class="icp-record"><%= theme.icp.number %></span><% } %>
+        <% } %>
+      </div>
+    </footer>
+  </div>
+  <script src="<%- url_for('/js/paper.js') %>" defer></script>
+</body>
+</html>

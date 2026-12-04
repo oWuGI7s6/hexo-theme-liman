@@ -1,0 +1,14 @@
+<section class="page-intro compact-intro">
+  <span class="eyebrow"><%= theme.texts.categories_eyebrow %></span>
+  <h1><%= page.title || theme.texts.category_heading %></h1>
+  <p><%= theme.texts.categories_count.replace('{count}', String(site.categories.length)) %></p>
+</section>
+<% if (site.categories && site.categories.length) { %>
+  <ul class="taxonomy-directory">
+    <% site.categories.sort('name').each(function(category) { %>
+      <li><a href="<%- url_for(category.path) %>"><span><%= category.name %></span><span class="taxonomy-count"><%= theme.texts.posts_count.replace('{count}', String(category.posts.length)) %></span></a></li>
+    <% }); %>
+  </ul>
+<% } else { %>
+  <p class="empty-state"><%= theme.texts.categories_empty %></p>
+<% } %>

@@ -1,0 +1,6 @@
+<section class="page-intro compact-intro">
+  <span class="eyebrow"><%= theme.texts.archive_eyebrow %></span>
+  <h1><%= page.archive ? theme.texts.archive_heading : (page.title || theme.texts.archive_heading) %></h1>
+</section>
+<%- partial('partial/post-list', { posts: page.posts }) %>
+<% if (page.total > 1) { %><%- paginator({ prev_text: theme.texts.newer, next_text: theme.texts.older, mid_size: 1 }) %><% } %>

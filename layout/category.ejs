@@ -1,0 +1,7 @@
+<section class="page-intro compact-intro">
+  <span class="eyebrow"><%= theme.texts.category_eyebrow %></span>
+  <h1><%= page.category || page.title || '分类' %></h1>
+  <a class="taxonomy-page-link" href="<%- url_for('/categories/') %>">← <%= theme.texts.all_categories %></a>
+</section>
+<%- partial('partial/post-list', { posts: page.posts }) %>
+<% if (page.total > 1) { %><%- paginator({ prev_text: theme.texts.newer, next_text: theme.texts.older, mid_size: 1 }) %><% } %>

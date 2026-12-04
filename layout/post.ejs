@@ -1,0 +1,43 @@
+<article class="paper-sheet">
+  <header class="article-header">
+    <div class="post-meta">
+      <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, theme.date_format) %></time>
+      <% if (page.categories && page.categories.length) { %>
+        <span aria-hidden="true">·</span>
+        <% page.categories.each(function(category) { %><a href="<%- url_for(category.path) %>"><%= category.name %></a><% }); %>
+      <% } %>
+    </div>
+    <h1><%= page.title %></h1>
+    <% if (page.tags && page.tags.length) { %>
+      <div class="post-tags"><% page.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>"># <%= tag.name %></a><% }); %></div>
+    <% } %>
+  </header>
+  <% if (theme.toc && theme.toc !== false && toc(page.content)) { %>
+  <details class="contents-panel">
+    <summary><%= theme.texts.toc_label %></summary>
+    <%- toc(page.content, { class: 'contents-list', list_number: false }) %>
+  </details>
+  <% } %>
+  <div class="article-body">
+    <%- page.content %>
+  </div>
+  <% if (theme.share) { %>
+  <div class="share-row">
+    <span><%= theme.texts.share_label %></span>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(config.url + url_for(page.path)) %>" target="_blank" rel="noopener noreferrer"><%= theme.texts.share_facebook %></a>
+    <a href="https://twitter.com/intent/tweet?url=<%= encodeURIComponent(config.url + url_for(page.path)) %>&text=<%= encodeURIComponent(page.title) %>" target="_blank" rel="noopener noreferrer"><%= theme.texts.share_twitter %></a>
+  </div>
+  <% } %>
+  <nav class="post-navigation" aria-label="文章导航">
+    <% if (page.prev) { %><a href="<%- url_for(page.prev.path) %>"><small><%= theme.texts.previous_post %></small><span><%= page.prev.title %></span></a><% } %>
+    <% if (page.next) { %><a href="<%- url_for(page.next.path) %>"><small><%= theme.texts.next_post %></small><span><%= page.next.title %></span></a><% } %>
+  </nav>
+  <% if (theme.comments && theme.comments.twikoo && theme.comments.twikoo.enable) { %>
+  <section class="comments-section">
+    <h2><%= theme.texts.comments_heading %></h2>
+    <div id="twikoo" data-env-id="<%= theme.comments.twikoo.envId %>" data-region="<%= theme.comments.twikoo.region || '' %>" data-path="<%= theme.comments.twikoo.path || page.path %>" data-lang="<%= theme.comments.twikoo.lang || 'zh-CN' %>" data-cdn="<%= theme.comments.twikoo.cdn %>">
+      <p class="comments-status" role="status"><%= theme.texts.comments_loading %></p>
+    </div>
+  </section>
+  <% } %>
+</article>

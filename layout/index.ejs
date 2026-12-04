@@ -1,0 +1,12 @@
+<section class="page-intro">
+  <span class="eyebrow"><%= theme.texts.home_eyebrow %></span>
+  <h1><%= config.title %></h1>
+  <% if (theme.home_poem && theme.home_poem.enable) { %>
+  <p class="home-poem" id="home-poem" data-url="<%= theme.home_poem.url %>">
+    <span class="home-poem-text"></span><span class="home-poem-cursor" aria-hidden="true"></span>
+  </p>
+  <% } %>
+  <% if (config.description || theme.description) { %><p><%= theme.description || config.description %></p><% } %>
+</section>
+<%- partial('partial/post-list', { posts: page.posts }) %>
+<% if (page.total > 1) { %><%- paginator({ prev_text: theme.texts.newer, next_text: theme.texts.older, mid_size: 1 }) %><% } %>

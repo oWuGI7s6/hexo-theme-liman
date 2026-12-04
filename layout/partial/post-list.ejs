@@ -1,0 +1,19 @@
+<% if (posts && posts.length) { %>
+  <div class="post-list">
+    <% posts.each(function(post) { %>
+    <article class="post-card">
+      <div class="post-card-date"><time datetime="<%= date_xml(post.date) %>"><%= date(post.date, theme.list_date_format) %></time></div>
+      <div class="post-card-content">
+        <h2><a href="<%- url_for(post.path) %>"><%= post.title %></a></h2>
+        <% if (post.excerpt || post.content) { %><p><%= strip_html(post.excerpt || post.content).slice(0, 180) %><% if (strip_html(post.excerpt || post.content).length > 180) { %>…<% } %></p><% } %>
+        <div class="post-card-footer">
+          <% if (post.categories && post.categories.length) { %><span><% post.categories.each(function(category) { %><a href="<%- url_for(category.path) %>"><%= category.name %></a><% }); %></span><% } %>
+          <a class="read-link" href="<%- url_for(post.path) %>"><%= theme.texts.read_more %> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <% }); %>
+  </div>
+<% } else { %>
+  <p class="empty-state"><%= theme.texts.home_empty %></p>
+<% } %>
