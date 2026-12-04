@@ -80,9 +80,9 @@ toc: true
 comments:
   twikoo:
     # 是否显示 Twikoo 评论区。
-    enable: true
+    enable: false
     # Twikoo 环境 ID 或服务地址。
-    envId: 'https://comments.i7s6.cc.cd'
+    envId: ''
     # 腾讯云地域；非腾讯云部署通常留空。
     region: ''
     # 评论所使用的页面标识；留空时自动使用文章路径。
@@ -105,9 +105,9 @@ footer_runtime:
   start: '2026-06-25T01:08:12'
 # ICP 备案信息。
 icp:
-  enable: true
-  number: 萌ICP备20266605号
-  url: https://icp.gov.moe/?keyword=20266605
+  enable: false
+  number: 
+  url: 
 # 界面文案，可按需要改成其他语言或自定义说法。
 texts:
   # 侧栏作者简介上方的小标题。
